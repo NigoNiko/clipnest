@@ -6,7 +6,7 @@
 
 一款適用於 Windows 的本機剪貼簿歷史工具。複製過的文字、Markdown、連結、程式碼、顏色、圖片和檔案，會以卡片形式留在桌面底部；需要時用快捷鍵叫出、搜尋並重新貼上。
 
-> 目前正式版：**1.00.8** · Windows x64 · [下載安裝程式](https://github.com/NigoNiko/clipnest/releases/latest)
+> 目前正式版：**1.01.0** · Windows x64 · [下載安裝程式](https://github.com/NigoNiko/clipnest/releases/latest)
 
 ## 介面預覽
 
@@ -32,7 +32,7 @@
 
 ### 紀錄與隱私
 
-可調整歷史保留時間、排除不希望記錄的應用程式，並選擇是否自動取得網頁標題和圖示。
+可調整歷史保留時間、管理 Google Drive 同步，並選擇是否自動取得網頁標題和圖示。
 
 ![紀錄與隱私設定](docs/screenshots/settings-privacy.png)
 
@@ -41,14 +41,15 @@
 - **快速找回與貼上**：預設按 `Ctrl + Alt + Q` 開啟卡片列，支援搜尋、類型篩選與鍵盤選擇。可直接貼到剛才使用的應用程式，也可只複製到剪貼簿。
 - **多種內容預覽**：區分普通文字、Markdown、程式碼、連結、顏色、圖片與檔案。Markdown 同時保留原始碼和富文字格式，由目標應用程式選擇支援的貼上格式；連結可讀取網頁標題與網站圖示。
 - **收藏夾**：將常用內容放入不同收藏夾、設定識別色，並透過拖曳調整順序。ClipNest 視窗啟用時可用 `Ctrl + 1～9`、`Ctrl + 0` 切換全部歷史與前九個收藏夾；其餘收藏夾可自訂快捷鍵。
-- **可控的記錄行為**：可暫停記錄、設定保留時間、忽略指定應用程式，並管理開機啟動。程式預設跳過常見密碼管理器，以及標記為不應儲存的剪貼內容；排除規則無法識別所有敏感資訊。
-- **本機資料保護**：歷史紀錄、圖片、連結預覽和設定儲存在 SQLCipher 加密資料庫中；金鑰由目前 Windows 帳戶的 DPAPI 保護。沒有雲端同步。可在設定中備份和搬移資料。
+- **記錄控制**：按 `Ctrl + Shift + C` 暫停或恢復記錄。複製密碼或驗證碼前請先暫停。
+- **Google Drive 雙向同步（試用）**：在「偏好設定 → 資料與隱私」配對兩台電腦。首次連線會合併現有紀錄、圖片、收藏夾和自訂名稱。手動刪除也會同步，自動到期只會清理本機。檔案卡片和偏好設定留在本機。[配對說明](desktop/README.md#google-drive)
+- **本機資料保護**：歷史紀錄、圖片、連結預覽和設定儲存在 SQLCipher 加密資料庫中；金鑰由目前 Windows 帳戶的 DPAPI 保護。可在設定中備份和搬移資料。
 - **安裝、更新與解除安裝**：安裝程式支援覆蓋更新；「設定 → 關於」可檢查 GitHub Release。解除安裝時可選擇保留或清除本機資料。
 - **介面語言**：可跟隨系統語言，或在「設定 → 外觀」選擇簡體中文、繁體中文或 English。變更後立即套用。
 
 ## 安裝與使用
 
-1. 從 [Releases](https://github.com/NigoNiko/clipnest/releases/latest) 下載 `ClipNest-1.00.8-Setup-x64.exe`，在 Windows x64 上執行。
+1. 從 [Releases](https://github.com/NigoNiko/clipnest/releases/latest) 下載 `ClipNest-1.01.0-Setup-x64.exe`，在 Windows x64 上執行。
 2. 啟動後，ClipNest 會留在系統匣。複製內容後，按 `Ctrl + Alt + Q` 叫出卡片列。
 3. 選擇卡片即可再次使用；右鍵可編輯、重新命名、收藏、複製或刪除。
 
@@ -62,7 +63,7 @@ Windows 安裝程式目前尚未進行程式碼簽署，系統可能顯示「未
 
 ## 隱私說明
 
-剪貼紀錄只儲存在本機，不會上傳到 ClipNest 伺服器。啟用連結預覽時，程式會存取複製連結指向的公開網站及其宣告的圖示網址；檢查更新時會連線至 GitHub。連結預覽可在設定中關閉。資料庫金鑰與目前 Windows 帳戶綁定；把資料庫和金鑰檔複製到其他電腦，通常無法直接讀取紀錄。這不等於能阻止在已登入帳戶下執行的程式讀取資料。
+預設只儲存在本機。開啟同步後，ClipNest 會在本機加密紀錄，再寫入指定的同步資料夾或 Google Drive 應用程式空間。啟用連結預覽時，程式會存取複製連結指向的公開網站及其宣告的圖示網址；檢查更新時會連線至 GitHub。連結預覽可在設定中關閉。資料庫金鑰與目前 Windows 帳戶綁定；把資料庫和金鑰檔複製到其他電腦，通常無法直接讀取紀錄。這不等於能阻止在已登入帳戶下執行的程式讀取資料。
 
 ## 致謝與靈感
 
@@ -83,4 +84,4 @@ ClipNest 自行編寫的程式碼使用 [MIT 授權](LICENSE)。完整第三方�
 
 ## 從原始碼建置
 
-建置環境為 Windows x64、Python 3.12、.NET 8 SDK、PySide6 6.9.2、PyInstaller 6.16.0、sqlcipher3 0.6.2 與 Inno Setup 7。使用 [`desktop/build-release.ps1`](desktop/build-release.ps1) 建置；目前原始碼位於 `desktop/versions/1.00.8/`。
+建置環境為 Windows x64、Python 3.12、.NET 8 SDK、PySide6 6.9.2、PyInstaller 6.16.0、sqlcipher3 0.6.2、cryptography、google-auth-oauthlib 與 Inno Setup 7。使用 [`desktop/build-release.ps1`](desktop/build-release.ps1) 建置；目前原始碼位於 `desktop/versions/1.01.0/`。

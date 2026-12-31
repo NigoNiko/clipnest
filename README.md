@@ -6,7 +6,7 @@
 
 一款适用于 Windows 的本地剪贴板历史工具。复制过的文字、Markdown、链接、代码、颜色、图片和文件，会以卡片形式留在桌面底部；需要时用快捷键调出、搜索并重新粘贴。
 
-> 当前正式版：**1.00.8** · Windows x64 · [下载安装包](https://github.com/NigoNiko/clipnest/releases/latest)
+> 当前正式版：**1.01.0** · Windows x64 · [下载安装包](https://github.com/NigoNiko/clipnest/releases/latest)
 
 ## 界面预览
 
@@ -32,7 +32,7 @@
 
 ### 记录与隐私设置
 
-可调整历史保留时间、排除不希望记录的应用，并选择是否自动获取网页标题和图标。设置中的外观页面还可切换默认／黑暗模式和窗口透明度。
+可调整历史保留时间、管理 Google Drive 同步，并选择是否自动获取网页标题和图标。设置中的外观页面还可切换默认／黑暗模式和窗口透明度。
 
 ![记录与隐私设置页面](docs/screenshots/settings-privacy.png)
 
@@ -41,13 +41,14 @@
 - **快速找回与粘贴**：默认按 `Ctrl + Alt + Q` 打开卡片栏，支持搜索、类型筛选和键盘选择。可直接粘贴到刚才使用的应用，也可只复制到剪贴板。
 - **多种内容预览**：区分普通文本、Markdown、代码、链接、颜色、图片和文件。Markdown 同时保留源码及富文本格式，由目标应用选择可用的粘贴格式；链接尝试读取网页标题和网站图标。
 - **收藏夹**：把常用内容放入不同收藏夹，设置识别色，并通过拖动调整卡片顺序。窗口内可用 `Ctrl + 1～9`、`Ctrl + 0` 切换全部历史与前九个收藏夹，其余收藏夹可设置自己的快捷键。
-- **可控的记录行为**：可以暂停记录、设置历史保留时间、忽略指定应用，并管理开机启动。程序默认跳过常见密码管理器进程及声明不应保存的剪贴板内容；忽略规则不能保证识别所有敏感内容。
-- **本地数据保护**：历史记录、图片、链接预览和设置存于 SQLCipher 加密数据库；数据库密钥由当前 Windows 账户的 DPAPI 保护。没有云端同步。备份和迁移可在设置中操作。
+- **记录控制**：按 `Ctrl + Shift + C` 暂停或恢复记录。复制密码或验证码前请先暂停。
+- **Google Drive 双向同步（试用）**：在「偏好设置 → 数据与隐私」配对两台电脑。首次连接会合并现有历史、图片、收藏夹和自定义名称。手动删除也会同步，自动过期仅清理本机。文件卡片和偏好设置留在本机。[配对说明](desktop/README.md#google-drive)
+- **本地数据保护**：历史记录、图片、链接预览和设置存于 SQLCipher 加密数据库；数据库密钥由当前 Windows 账户的 DPAPI 保护。备份和迁移可在设置中操作。
 - **安装、更新与卸载**：安装包支持覆盖升级；“设置 → 关于”可检查 GitHub Release 并安装更新。卸载时可选择保留或清除本地记录。
 
 ## 安装与使用
 
-1. 从 [Releases](https://github.com/NigoNiko/clipnest/releases/latest) 下载 `ClipNest-1.00.8-Setup-x64.exe`，在 Windows x64 上运行。
+1. 从 [Releases](https://github.com/NigoNiko/clipnest/releases/latest) 下载 `ClipNest-1.01.0-Setup-x64.exe`，在 Windows x64 上运行。
 2. 启动后，ClipNest 驻留在系统托盘。复制内容后，按 `Ctrl + Alt + Q` 呼出卡片栏。
 3. 选择卡片即可再次使用；右键卡片可以编辑、重命名、收藏、复制或删除。
 
@@ -61,7 +62,7 @@
 
 ## 隐私说明
 
-剪贴板记录只保存在本机，不会上传到 ClipNest 服务器。启用网页预览时，程序会访问复制链接所指向的网站及其声明的图标地址；检查更新时会访问 GitHub。网页预览可在设置中关闭。数据库密钥与当前 Windows 账户绑定，复制数据库及密钥文件到其他电脑通常不能直接读取记录；这不等同于防止已登录本机账户的程序读取数据。
+默认只在本机保存。开启同步后，ClipNest 会在本机加密记录，再写入指定的同步文件夹或 Google Drive 应用空间。启用网页预览时，程序会访问复制链接所指向的网站及其声明的图标地址；检查更新时会访问 GitHub。网页预览可在设置中关闭。数据库密钥与当前 Windows 账户绑定，复制数据库及密钥文件到其他电脑通常不能直接读取记录；这不等同于防止已登录本机账户的程序读取数据。
 
 ## 致谢与灵感
 
@@ -84,4 +85,4 @@ ClipNest 自己编写的代码使用 [MIT 许可证](LICENSE)。完整的第三�
 
 ## 从源码构建
 
-构建环境为 Windows x64、Python 3.12、.NET 8 SDK、PySide6 6.9.2、PyInstaller 6.16.0、sqlcipher3 0.6.2 和 Inno Setup 7。构建入口为 [`desktop/build-release.ps1`](desktop/build-release.ps1)；当前源码位于 `desktop/versions/1.00.8/`。详细说明见 [桌面版使用文档](desktop/README.md)。
+构建环境为 Windows x64、Python 3.12、.NET 8 SDK、PySide6 6.9.2、PyInstaller 6.16.0、sqlcipher3 0.6.2、cryptography、google-auth-oauthlib 和 Inno Setup 7。构建入口为 [`desktop/build-release.ps1`](desktop/build-release.ps1)；当前源码位于 `desktop/versions/1.01.0/`。详细说明见 [桌面版使用文档](desktop/README.md)。

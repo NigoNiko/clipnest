@@ -57,6 +57,10 @@ SQLCipher may include or link to [OpenSSL](https://openssl-library.org/source/li
 
 The packaged application includes the Python runtime under the [Python Software Foundation License](https://docs.python.org/3/license.html). Its license text is included in `_internal/licenses/`.
 
+### Optional Google Drive sync
+
+ClipNest uses [cryptography](https://github.com/pyca/cryptography) for local encryption and [google-auth-oauthlib](https://github.com/googleapis/google-auth-library-python-oauthlib) and [google-auth](https://github.com/googleapis/google-auth-library-python) for optional Google sign-in. The Windows package includes their license files and notices for bundled dependencies in `_internal/licenses/`.
+
 ## Build and installer tools
 
 - [PyInstaller](https://pyinstaller.org/en/stable/license.html) packages the Python application. Its bootloader is included in the executable under PyInstaller's GPL license with a bundling exception.

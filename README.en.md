@@ -6,7 +6,7 @@
 
 A local clipboard history app for Windows. Text, Markdown, links, code, colors, images, and files appear as cards in a shelf at the bottom of your desktop. Open the shelf with a shortcut, find an item, and paste it again.
 
-> Latest stable version: **1.00.8** · Windows x64 · [Download the installer](https://github.com/NigoNiko/clipnest/releases/latest)
+> Latest stable version: **1.01.0** · Windows x64 · [Download the installer](https://github.com/NigoNiko/clipnest/releases/latest)
 
 ## Screenshots
 
@@ -32,7 +32,7 @@ Search history as you type and narrow the list to text, Markdown, links, code, c
 
 ### History and privacy
 
-Choose a retention period, exclude apps, and control whether website titles and icons are fetched.
+Choose a retention period, manage Google Drive sync, and control whether website titles and icons are fetched.
 
 ![History and privacy settings](docs/screenshots/settings-privacy.png)
 
@@ -41,14 +41,15 @@ Choose a retention period, exclude apps, and control whether website titles and 
 - **Find and paste quickly:** Press `Ctrl + Alt + Q` by default. Search, filter, and select with the keyboard. Paste into the previously active app or copy an item to the clipboard.
 - **Useful previews:** Separate cards for text, Markdown, code, links, colors, images, and files. Markdown preserves its source and rich text; the destination app chooses the format it supports. Link previews can fetch a website title and icon.
 - **Favorites:** Save frequently used items in colored folders and drag to reorder them. While ClipNest is active, `Ctrl + 1–9` and `Ctrl + 0` switch between All history and the first nine folders. Assign shortcuts to additional folders.
-- **Control what is recorded:** Pause recording, set a retention period, exclude process names, and choose whether ClipNest starts with Windows. Common password managers and clipboard data marked as sensitive are skipped by default; exclusion cannot identify every secret.
-- **Local data protection:** History, images, link previews, and settings are stored in a SQLCipher-encrypted database. Windows DPAPI protects its key for the current Windows account. There is no cloud sync. Backup and migration are available in Settings.
+- **Recording controls** — Press `Ctrl + Shift + C` to pause or resume recording. Pause before copying passwords or verification codes.
+- **Google Drive two-way sync (beta)** — Open Preferences → Data & Privacy. Create a space in an empty Google Drive desktop folder and join it from your other PC with the same password after upload. The first sync merges history, images, favorites, and custom names. Manual deletions sync. Expiration, file cards, and preferences stay local. Direct Google sign-in requires your own desktop OAuth configuration.
+- **Local data protection:** History, images, link previews, and settings are stored in a SQLCipher-encrypted database. Windows DPAPI protects its key for the current Windows account. Backup and migration are available in Settings.
 - **Updates and removal:** Installers upgrade in place. Check GitHub Releases from Settings → About. During interactive uninstall, choose whether to keep or remove local data.
 - **Interface languages:** Follow the system language, or choose Simplified Chinese, Traditional Chinese, or English in Settings → Appearance. Changes apply immediately.
 
 ## Install and use
 
-1. Download `ClipNest-1.00.8-Setup-x64.exe` from [Releases](https://github.com/NigoNiko/clipnest/releases/latest) and run it on Windows x64.
+1. Download `ClipNest-1.01.0-Setup-x64.exe` from [Releases](https://github.com/NigoNiko/clipnest/releases/latest) and run it on Windows x64.
 2. ClipNest stays in the system tray. Copy something, then press `Ctrl + Alt + Q` to open the shelf.
 3. Select a card to reuse it. Right-click for editing, renaming, favorites, copying, and deletion.
 
@@ -62,7 +63,7 @@ The Windows installer is currently unsigned. Windows may show an “Unknown publ
 
 ## Privacy
 
-Clipboard history remains on your device and is not uploaded to a ClipNest server. If link previews are enabled, ClipNest visits the copied public URL and its declared icon URL. Checking for updates contacts GitHub. You can disable link previews in Settings. The database key is tied to the current Windows account; copying the database and key file to another computer normally does not make the history readable. This does not protect data from software running under your signed-in account.
+History stays on your device by default. If you enable sync, ClipNest encrypts records locally before writing them to your chosen folder or Google Drive app storage. If link previews are enabled, ClipNest visits the copied public URL and its declared icon URL. Checking for updates contacts GitHub. You can disable link previews in Settings. The database key is tied to the current Windows account; copying the database and key file to another computer normally does not make the history readable. This does not protect data from software running under your signed-in account.
 
 ## Credits and inspiration
 
@@ -83,4 +84,4 @@ ClipNest's original code is licensed under [MIT](LICENSE). See [third-party noti
 
 ## Build from source
 
-The Windows x64 build uses Python 3.12, .NET 8 SDK, PySide6 6.9.2, PyInstaller 6.16.0, sqlcipher3 0.6.2, and Inno Setup 7. Run [`desktop/build-release.ps1`](desktop/build-release.ps1); the current source is under `desktop/versions/1.00.8/`.
+The Windows x64 build uses Python 3.12, .NET 8 SDK, PySide6 6.9.2, PyInstaller 6.16.0, sqlcipher3 0.6.2, cryptography, google-auth-oauthlib, and Inno Setup 7. Run [`desktop/build-release.ps1`](desktop/build-release.ps1); the current source is under `desktop/versions/1.01.0/`.
